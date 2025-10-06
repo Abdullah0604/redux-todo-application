@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
 import cancelImage from "../assets/cancel.png";
-import { removeTodo, toggledTodo } from "../redux/todos/actions";
+import { removeTodo, selectColors, toggledTodo } from "../redux/todos/actions";
 
 function Todo({ todo }) {
   const { id, color, text, completed } = todo;
@@ -11,6 +11,9 @@ function Todo({ todo }) {
   };
   const handleToggleCheckbox = (todoID) => {
     dispatch(toggledTodo(todoID));
+  };
+  const handleColorChanged = (todoID, color) => {
+    dispatch(selectColors(color, todoID));
   };
   return (
     <div className="flex justify-start items-center p-2 hover:bg-gray-100 hover:transition-all space-x-4 border-b border-gray-400/20 last:border-0">
@@ -39,16 +42,19 @@ function Todo({ todo }) {
       </div>
 
       <div
+        onClick={() => handleColorChanged(id, "green")}
         className={`flex-shrink-0 h-4 w-4 rounded-full border-2 ml-auto cursor-pointer border-green-500 hover:bg-green-500 ${
           color === "green" && "bg-green-500"
         }`}
       ></div>
       <div
+        onClick={() => handleColorChanged(id, "yellow")}
         className={`flex-shrink-0 h-4 w-4 rounded-full border-2 ml-auto cursor-pointer border-yellow-500 hover:bg-yellow-500 ${
           color === "yellow" && "bg-yellow-500"
         }`}
       ></div>
       <div
+        onClick={() => handleColorChanged(id, "red")}
         className={`flex-shrink-0 h-4 w-4 rounded-full border-2 ml-auto cursor-pointer border-red-500 hover:bg-red-500 ${
           color === "red" && "bg-red-500"
         }`}
