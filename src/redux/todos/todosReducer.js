@@ -8,13 +8,16 @@ import {
   CLEAR_COMPLETED_TODO,
 } from "./actionsType";
 
+const nextTodoID = (todos) => {
+  return todos.reduce((maxID, todo) => Math.max(maxID, todo.id), -1) + 1;
+};
 export default function todosReducer(state = initialState, action) {
   switch (action.type) {
     case ADD_TODO:
       return [
         ...state,
         {
-          id: 3,
+          id: nextTodoID(state),
           text: action.payload,
         },
       ];
