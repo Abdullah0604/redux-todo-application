@@ -6,7 +6,7 @@ export default function filterReducer(state = initialState, action) {
     case STATUS_CHANGED:
       return {
         ...state,
-        status: action.payload,
+        status: action.payload.status,
       };
 
     case COLOR_CHANGED: {
@@ -18,7 +18,10 @@ export default function filterReducer(state = initialState, action) {
             colors: [...state.colors, color],
           };
         case "removed":
-          return state.colors.filter((c) => c.changeType !== changeType);
+          return {
+            ...state,
+            colors: state.colors.filter((c) => c !== color),
+          };
 
         default:
           return state;
